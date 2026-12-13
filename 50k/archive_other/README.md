@@ -1,6 +1,6 @@
 # General Staff 1:50,000 georeferencing
 
-The release covers 4,387 physical scans from Archive.org and The Red Atlas. Its 83 joined scans each produce one raster. The provenance register records the source edition, native filename, published designation, original and COG URLs, and SHA-256 digests. [Release provenance](../../new/genshtab-audit/50k-provenance.csv)
+The November 2026 release covers 4,387 physical scans from Archive.org and The Red Atlas. Its 83 joined scans each produce one raster. The provenance register records the source edition, native filename, published designation, original and COG URLs, and SHA-256 digests. [Release provenance](../../new/genshtab-audit/50k-provenance.csv)
 
 ## Rebuild a released COG
 
@@ -40,3 +40,16 @@ For a Red Atlas sheet, fetch and measure it with the same commands using its she
 ## PMTiles
 
 The November mosaic recipe contains the pinned version of the retile tool, its input manifests, build and packaging scripts, and verification records for all 33 parts. Its `BUILD.txt` describes the original host paths and release operations. [PMTiles recipe](../../new/genshtab-audit/50k-retile-recipe.tar.gz)
+
+## Berkeley Iran sheets
+
+In December 2026 we reviewed 665 scans from UC Berkeley. We published 646 additions and replaced 17 GIF originals and their COGs. We kept the existing JPEGs and COGs for J40-066-3 and J40-066-4. The provenance register identifies each of the 663 published pairs by sheet ID, printed edition year, source URL and SHA-256. It also records the former assets for each replacement. [Berkeley collection](https://digicoll.lib.berkeley.edu/record/320818) · [Berkeley provenance register](../../new/genshtab-audit/50k-berkeley-iran-provenance.csv)
+
+The processing scripts include the 665 direct JPEG links, the corner detector, the sheet-frame checks and the manual readings. The COG recipe includes the four approved corner pixels per sheet and the pinned version of `topo_map_processor`. It uses native Gauss–Krüger coordinates on Pulkovo 1942 for the controls and cutline, then warps to EPSG:3857. From the extracted COG recipe directory, link the checksum-verified JPEGs and rebuild one sheet with the commands below. Its `README.txt` lists dependencies and the batch commands. [Processing scripts](../../new/genshtab-audit/50k-berkeley-iran-processing-scripts.zip) · [COG recipe](../../new/genshtab-audit/50k-berkeley-iran-cog-recipe.zip)
+
+```sh
+ln -s /path/to/verified/sheets georef/originals
+python3 berkeley_processor.py --jobs 1 J38-106-3
+```
+
+The PMTiles update produced six new parts and reused 29. The recipe includes the input COGs' identifiers, the tile plan, the retile scripts and the verification results. [Berkeley PMTiles recipe](../../new/genshtab-audit/50k-berkeley-iran-retile-recipe.zip)

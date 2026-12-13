@@ -1,0 +1,13 @@
+{
+  "collection": "https://indianopenmaps.com/stac/collections/world-topo-soviet-50k",
+  "item_count": 14898,
+  "live_items_checked": {
+    "J39-115-4": "addition",
+    "I41-015-3": "replacement",
+    "J38-081-1": "addition",
+    "I41-086-4": "replacement",
+    "J40-066-3": "retained",
+    "J40-066-4": "retained"
+  },
+  "published_index_sha256": "490bdda77b283a147632620ddf6f43184218383a6f2cc476768d037ab6fed79c"
+}

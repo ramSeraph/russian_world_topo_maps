@@ -1,0 +1,13 @@
+{
+  "source": "UC Berkeley Library, record 320818",
+  "scale": "1:50,000",
+  "scope": "Measured map corners for georeferencing",
+  "status": "approved",
+  "review_comment": "they look good",
+  "sheet_count": 665,
+  "corner_count": 2660,
+  "sha256": {
+    "50k-berkeley-iran-corners.json": "109968433cfe5db5a6be11b671b9a1f6947696a38a896888468086ab72091f32",
+    "50k-berkeley-iran-corners.csv": "cbe5e09298ebec9a04ec0e2ae6a8a505264742d82f6d38dfd2c96de0d98aa7bb"
+  }
+}
